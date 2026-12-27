@@ -50,7 +50,7 @@ Compare (the second profile is covered with a black box), Profiles and Clean up:
 
 **Programs grouped by company and job**
 
-<img src="docs/screenshots/f2-programs.png" width="900" alt="Programs grouped by company and job">
+<img src="docs/screenshots/f2-programs.png" width="830" alt="Programs grouped by company and job">
 
 **Compare two PCs**
 
@@ -58,7 +58,7 @@ Compare (the second profile is covered with a black box), Profiles and Clean up:
 
 **Profiles and history**
 
-<img src="docs/screenshots/f4-profiles.png" width="900" alt="Profiles and history">
+<img src="docs/screenshots/f4-profiles.png" width="830" alt="Profiles and history">
 
 **Clean up**
 
