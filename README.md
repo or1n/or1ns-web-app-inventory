@@ -16,9 +16,7 @@
 
 Screenshots use an invented "Demo PC"; dark theme.
 
-<details>
-<summary><b>More screenshots (3)</b></summary>
-<br>
+### More screenshots
 
 Compare (the second profile is covered with a black box), Profiles and Clean up:
 
@@ -27,8 +25,6 @@ Compare (the second profile is covered with a black box), Profiles and Clean up:
 <img src="docs/screenshots/profiles.png" width="900" alt="App Inventory">
 
 <img src="docs/screenshots/cleanup.png" width="900" alt="App Inventory">
-
-</details>
 
 ## Features
 
@@ -40,31 +36,27 @@ Compare (the second profile is covered with a black box), Profiles and Clean up:
 | **Profiles and history** | One profile per scanned PC, with the scan history. |
 | **Clean up** | Leftovers, caches and folders to check first, reviewed before anything runs. |
 
-<details>
-<summary><b>Feature screenshots (5)</b></summary>
-<br>
+### Feature screenshots
 
 **Filters**
 
-<img src="docs/screenshots/f1-filters.png" width="900" alt="Filters">
+<img src="docs/screenshots/f1-filters.png" width="638" alt="Filters">
 
 **Programs grouped by company and job**
 
-<img src="docs/screenshots/f2-programs.png" width="830" alt="Programs grouped by company and job">
+<img src="docs/screenshots/f2-programs.png" width="638" alt="Programs grouped by company and job">
 
 **Compare two PCs**
 
-<img src="docs/screenshots/f3-compare.png" width="900" alt="Compare two PCs">
+<img src="docs/screenshots/f3-compare.png" width="638" alt="Compare two PCs">
 
 **Profiles and history**
 
-<img src="docs/screenshots/f4-profiles.png" width="830" alt="Profiles and history">
+<img src="docs/screenshots/f4-profiles.png" width="638" alt="Profiles and history">
 
 **Clean up**
 
-<img src="docs/screenshots/f5-cleanup.png" width="900" alt="Clean up">
-
-</details>
+<img src="docs/screenshots/f5-cleanup.png" width="638" alt="Clean up">
 
 ## How it is built
 
@@ -79,9 +71,7 @@ Compare (the second profile is covered with a black box), Profiles and Clean up:
 | **Safety** | Shared server guard: security headers, cross-site write check, rate limit with timed blocks; hosted mode needs an app key, compared in constant time, with a lock after ten wrong tries |
 | **Quality** | `node:test` files next to the code; type check, lint, raw-HTML and secret scan before every release |
 
-<details>
-<summary><b>Coding notes</b></summary>
-<br>
+### Coding notes
 
 - **It is the only personal app that runs PowerShell.** `collector/Collect-Inventory.ps1` and `powershell/` read the registry, files and winget; `server/scan.mjs` and `server/jobs.mjs` run them as jobs with a progress log, and `server/script.mjs` builds the clean-up and update script you read before it runs.
 - **Server code is split by job** (`server/routes.mjs`, `access.mjs`, `store.mjs`, `history.mjs`, `cleanup.mjs`, `verify.mjs`, `datasets.mjs`, `kits.mjs`), not one handler file; rules (what is a driver, a twin, a system item) are data in `rules/*.json` and tested.
@@ -91,11 +81,7 @@ Compare (the second profile is covered with a black box), Profiles and Clean up:
 - **Tests:** `npm test` runs the suites (rules, model, cleanup, collector, PowerShell output, progress and more) with Node's `assert` only; no packages.
 - Plain ES modules, no build step; shared web styling.
 
-</details>
-
-<details>
-<summary><b>PowerShell or Python for the collector</b></summary>
-<br>
+### PowerShell or Python for the collector
 
 The collector is PowerShell, on purpose.
 
@@ -105,8 +91,6 @@ The collector is PowerShell, on purpose.
 | Cons | Slower start, awkward text handling and quoting | Needs a Python install or a bundled runtime; registry and winget need wrappers, and a second language to review |
 
 The rest (server, rules, maths) stays plain Node with built-ins only, so the only extra language is the one Windows already ships.
-
-</details>
 
 ## Run
 
