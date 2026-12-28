@@ -17,7 +17,7 @@ export async function listProfiles() {
   if (!files.length) { await writeDemoScan(DATA); files = ["demo-pc.json"]; }
   const out = [];
   for (const f of files) {
-    const j = await readJsonFile(join(PROFILES, f), null);
+    const j = await readJsonFile(join(PROFILES, f), null, { damaged: "fallback" });   // one bad scan must not hide the others
     if (!j) continue;
     out.push({
       id: basename(f, ".json"), machine: String(j.machine || ""), computerName: j.computerName || "", scannedAt: j.scannedAt, os: j.os, wingetOk: j.wingetOk,
