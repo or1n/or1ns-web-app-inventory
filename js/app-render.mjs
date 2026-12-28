@@ -29,19 +29,19 @@ export function render() {
     fresh(html`<p class="empty">${tl("noProfileLoadedClickScan")}</p>`, $("table-host"));
     fresh(html`<p class="empty">${tl("noProfileLoaded")}</p>`, $("candidates-host"));
     $("summary").textContent = "";
-    setEnabled($("update-all"), false, "Scan this PC first: then the programs with an update can be updated here.");
-    setLabel($("update-all"), "Update all (0)");
+    setEnabled($("update-all"), false, tl("scanThenUpdate"));
+    setLabel($("update-all"), tl("updateAll0"));
     fresh("", $("sources"));
     $("profile-text").textContent = tl("noProfileLoaded");
-    setEnabled($("expand-all"), false, "Scan this PC first.");
-    setEnabled($("collapse-all"), false, "Scan this PC first.");
+    setEnabled($("expand-all"), false, tl("scanFirst"));
+    setEnabled($("collapse-all"), false, tl("scanFirst"));
     return;
   }
   const { filtered } = computeView();
   const cur = state.current;
   const updatable = cur.apps.filter((a) => a.updatable).length;
-  setEnabled($("update-all"), updatable > 0, "No program has an update that winget can install. Rescan this PC to check again.");
-  setLabel($("update-all"), `Update all (${updatable})`);
+  setEnabled($("update-all"), updatable > 0, tl("noUpdates"));
+  setLabel($("update-all"), tl("updateAllN", { n: updatable }));
 
   // One summary per group, used by every column of its header row.
   const summaries = new WeakMap();
@@ -58,9 +58,9 @@ export function render() {
   updateCounts(cur.apps, state.filters);
   const sized = filtered.filter((a) => a.sizeBytes != null);
   const total = sized.reduce((t, a) => t + a.sizeBytes, 0);
-  $("summary").textContent = `${filtered.length} of ${cur.apps.length} programs shown`
-    + (state.group ? ` · ${cur.groups.length} groups, ${cur.brands.length} companies` : "")
-    + (sized.length ? ` · ${fmtBytes(total)} in total (${sized.length} with a known size)` : "");
+  $("summary").textContent = tl("programsShown", { shown: filtered.length, all: cur.apps.length })
+    + (state.group ? ` · ${tl("groupsCompanies", { groups: cur.groups.length, companies: cur.brands.length })}` : "")
+    + (sized.length ? ` · ${tl("totalSize", { size: fmtBytes(total), n: sized.length })}` : "");
   renderListTools();
   $("profile-text").textContent = `${cur.scan.machine}${cur.scan.computerName ? ` · ${cur.scan.computerName}` : ""} · scanned ${new Date(cur.scan.scannedAt).toLocaleString(locale())} · ${cur.scan.os || ""}${cur.scan.wingetOk ? "" : " · winget not found"}`;
   renderSources(cur.scan);
@@ -72,9 +72,9 @@ function renderListTools() {
   document.querySelectorAll("[data-group-mode]").forEach((b) => b.setAttribute("aria-pressed", String((/** @type {any} */ (b).dataset.groupMode === "on") === state.group)));
   const ids = state.group ? containerIds(state.tree) : [];
   const openCount = ids.filter((id) => state.open.has(id)).length;
-  const none = !state.group ? "The flat list has no groups. Choose Grouped first." : "No groups in what is shown now.";
-  setEnabled($("expand-all"), ids.length > 0 && openCount < ids.length, ids.length ? "Every group is already open." : none);
-  setEnabled($("collapse-all"), ids.length > 0 && openCount > 0, ids.length ? "Every group is already closed." : none);
+  const none = !state.group ? tl("flatNoGroups") : tl("noGroupsShown");
+  setEnabled($("expand-all"), ids.length > 0 && openCount < ids.length, ids.length ? tl("allOpen") : none);
+  setEnabled($("collapse-all"), ids.length > 0 && openCount > 0, ids.length ? tl("allClosed") : none);
 }
 
 /** Changes a button's text, unless it is busy right now (it gets its own text back when it is done). */
