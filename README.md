@@ -65,7 +65,7 @@ Compare (the second profile is covered with a black box), Profiles and Clean up:
 | Layer | How |
 | --- | --- |
 | **Front end** | Plain ES modules drawn with lit-html; Trusted Types and a strict Content-Security-Policy; styling from the shared library only; flat theme, English and Dutch |
-| **Back end** | Personal suite server on port 8780, plain `node:http`, no packages |
+| **Back end** | Local Personal suite server, plain `node:http`, no packages |
 | **Data** | Profiles and scans as JSON, written through a temp file and rename; nothing is committed |
 | **Speed** | Fingerprinted files cached for a year, ETag revalidation (304), gzip and brotli |
 | **Safety** | Shared server guard: security headers, cross-site write check, rate limit with timed blocks; hosted mode needs an app key, compared in constant time, with a lock after ten wrong tries |
@@ -96,7 +96,7 @@ The rest (server, rules, maths) stays plain Node with built-ins only, so the onl
 
 Needs Windows 11 or any OS with **Node 26**, inside the [web apps checkout](https://github.com/or1n/or1ns-web-apps) (it provides `shared/`).
 
-Double-click `Start App Inventory.cmd`, or start the Personal suite, then open `http://localhost:8780/app-inventory/`:
+Double-click `Start App Inventory.cmd`, or start the Personal suite, then open `http://localhost:<port>/app-inventory/`:
 
 ```powershell
 node personal/tray/server.mjs
