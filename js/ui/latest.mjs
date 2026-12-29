@@ -17,7 +17,7 @@ export function latestCell(a, ctx = {}) {
   }
   // A part of Windows has no version of its own to look up: Windows Update brings it.
   if (a.latestStatus === "system") return html`<span class="muted" title="${tl("windowsUpdateKeepsWindowsOwn")}">${tl("withWindows")}</span>`;
-  return html`<button type="button" class="qbtn" popovertarget="${popId(a.key, scope)}" aria-label="Where we looked for the latest ${a.name} version" title="${tl("whereWeLooked")}">?</button>${whereLooked(a, scope)}`;
+  return html`<button type="button" class="qbtn" popovertarget="${popId(a.key, scope)}" aria-label=${tl("whereLookedFor", { name: a.name })} title="${tl("whereWeLooked")}">?</button>${whereLooked(a, scope)}`;
 }
 
 /**

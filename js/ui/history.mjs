@@ -10,7 +10,7 @@ import { t as tl, locale } from "../i18n.mjs";
 
 const when = (iso) => (iso ? new Date(iso).toLocaleString(locale()) : "—");
 const panel = (id, title, count, sub, body, open = false) => html`<details class="tile-surface panel sub-panel no-collapse" id="${id}" ?open=${open}>
-  <summary class="tile__head panel__head" title="Open or close: ${title}">${CHEV}<div class="panel__title"><h3 class="tile__title">${title} <span class="panel__count">${count}</span></h3><p class="tile__sub">${sub}</p></div></summary>
+  <summary class="tile__head panel__head" title=${tl("openOrClose", { name: title })}>${CHEV}<div class="panel__title"><h3 class="tile__title">${title} <span class="panel__count">${count}</span></h3><p class="tile__sub">${sub}</p></div></summary>
   <div class="tile__body">${body}</div></details>`;
 
 /** Folders that were listed but are gone now, with why (a clean-up run and when, or removed another way). */

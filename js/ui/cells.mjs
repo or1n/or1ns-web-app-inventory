@@ -62,7 +62,7 @@ export function sizeActivityCell(a) {
 export function sizeActivitySummary(s) {
   const missing = s.count - s.sized;
   const total = s.totalBytes != null
-    ? html`<span class="size-val" title="Total of the ${s.sized} program(s) with a known size${missing ? `; ${missing} have no size, so the real total is higher` : ""}">${fmtBytes(s.totalBytes)}${missing ? "+" : ""}</span>
+    ? html`<span class="size-val" title=${tl("totalKnown", { n: s.sized }) + (missing ? `; ${tl("totalMissing", { n: missing })}` : "")}>${fmtBytes(s.totalBytes)}${missing ? "+" : ""}</span>
        <span class="xs muted">${tl("total")}${missing ? `, ${s.sized} of ${s.count} measured` : ` of ${s.count}`}</span>`
     : html`<span class="size-val muted" title="${tl("noProgramInThisGroup")}">—</span>`;
   const pills = ACTIVITY_ORDER.filter((k) => s.activity?.[k]).map((k) => {

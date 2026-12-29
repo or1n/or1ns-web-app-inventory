@@ -156,7 +156,7 @@ export const LEFTOVER_FILTERS = [
 
 const pickId = (e) => `${e.action}:${e.key}`;
 const sizeCell = (e) => (e.sizeBytes != null ? html`<span class="size-val">${fmtBytes(e.sizeBytes)}</span>` : html`<span class="muted" title="${tl("noSizeKnown")}">—</span>`);
-const checkCell = (picks) => (e) => html`<input type="checkbox" class="pick-box" data-pick-key="${e.key}" data-pick-action="${e.action}" data-risky=${e.risky ? "1" : nothing} ?checked=${picks.has(pickId(e))} aria-label="Choose ${e.name}">`;
+const checkCell = (picks) => (e) => html`<input type="checkbox" class="pick-box" data-pick-key="${e.key}" data-pick-action="${e.action}" data-risky=${e.risky ? "1" : nothing} ?checked=${picks.has(pickId(e))} aria-label=${tl("chooseName", { name: e.name })}>`;
 const methodCell = (e) => html`<span class="badge ${e.risky ? "badge--warn" : "badge--muted"} pick__method" title="${e.note}">${e.note}</span>`;
 const nameCell = (e) => html`<strong>${e.name}</strong>${e.variant ? html` <span class="xs muted">(${e.variant})</span>` : ""}${e.group ? html`<div class="xs muted">${e.group}</div>` : ""}`;
 const sizeSort = (e) => e.sizeBytes ?? -1;
@@ -265,7 +265,7 @@ export function renderCleanup(host, current, picks, ui) {
     const chosen = chosenIn(lists[id]).length;
     return html`<button type="button" class="tab cu-tab" role="tab" id="cu-tab-${id}" data-cu-tab="${id}" aria-selected="${id === tab}" aria-controls="cu-panel" tabindex="${id === tab ? 0 : -1}"
       title="${t.help}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${t.icon}"/></svg><span>${t.label}</span>
-      <span class="seg__count" title="${lists[id].length} in this list">${lists[id].length}</span>${chosen ? html`<span class="cu-tab__chosen" title="${chosen} chosen in this list">${chosen} ${tl("chosen")}</span>` : ""}</button>`;
+      <span class="seg__count" title=${tl("inThisList", { n: lists[id].length })}>${lists[id].length}</span>${chosen ? html`<span class="cu-tab__chosen" title=${tl("chosenInList", { n: chosen })}>${chosen} ${tl("chosen")}</span>` : ""}</button>`;
   });
 
   // Search and filters for the lists that have them.

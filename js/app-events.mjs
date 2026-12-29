@@ -232,21 +232,21 @@ document.addEventListener("click", async (e) => {
     const extra = rows.filter((r) => r.verdict === "remove" && r.action === "uninstall");
     const files = extra.filter((r) => r.userFiles);
     const ok = await ask({
-      title: `Keep ${keep?.copyName} (${keep?.version}), remove ${extra.length} other cop${extra.length === 1 ? "y" : "ies"}?`,
+      title: tl("twinTitle", { name: keep?.copyName, version: keep?.version, n: extra.length }),
       text: tl("doTheseFirstInThis"),
       list: [
-        `Open ${keep?.copyName} (${keep?.kindLabel}) and check it works: signed in, your settings and data are there.`,
+        tl("twinOpen", { name: keep?.copyName, kind: keep?.kindLabel }),
         keep?.merge || "",
-        ...files.map((f) => `Copy your files out of ${f.location} (${f.userFiles} saves or mods).`),
+        ...files.map((f) => tl("twinFiles", { location: f.location, n: f.userFiles })),
       ].filter(Boolean),
-      note: `Then the uninstall of ${extra.map((r) => `${r.copyName} ${r.version}`).join(", ")} goes into the plan. Nothing runs until you press Run.`,
-      check: { label: `I checked: ${keep?.copyName} works and nothing I need is only in the other copy.`, checked: false },
+      note: tl("twinNote", { names: extra.map((r) => `${r.copyName} ${r.version}`).join(", ") }),
+      check: { label: tl("twinCheck", { name: keep?.copyName }), checked: false },
       ok: tl("addToThePlan"),
     });
-    if (!ok?.checked) { if (ok) notify("Not added: tick the box once you have checked the copy you keep.", "bad"); return; }
+    if (!ok?.checked) { if (ok) notify(tl("twinNotTicked"), "bad"); return; }
     for (const r of extra) state.picks.set(`uninstall:${r.key}`, { key: r.key, action: "uninstall" });
     renderCleanupView();
-    notify(`Added to the plan: uninstall ${extra.map((r) => r.copyName).join(", ")}. Press Preview script or Run.`, "good");
+    notify(tl("twinAdded", { names: extra.map((r) => r.copyName).join(", ") }), "good");
     return;
   }
   const twinBtn = /** @type {any} */ (t).closest("[data-twin-remove]");

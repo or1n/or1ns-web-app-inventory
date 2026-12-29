@@ -80,7 +80,7 @@ function biosHtml(b, h) {
 
 /** A panel that opens and closes, with a count in its head. */
 const panel = (id, title, count, sub, body, open = false) => html`<details class="tile-surface panel sub-panel no-collapse" id="${id}" ?open=${open}>
-  <summary class="tile__head panel__head" title="Open or close: ${title}">${CHEV}<div class="panel__title"><h3 class="tile__title">${title} <span class="panel__count">${count}</span></h3><p class="tile__sub">${sub}</p></div></summary>
+  <summary class="tile__head panel__head" title=${tl("openOrClose", { name: title })}>${CHEV}<div class="panel__title"><h3 class="tile__title">${title} <span class="panel__count">${count}</span></h3><p class="tile__sub">${sub}</p></div></summary>
   <div class="tile__body">${body}</div></details>`;
 
 const STATE_TONE = { running: "good", stopped: "muted", paused: "warn" };
@@ -105,7 +105,7 @@ export function renderDetails(host, scan, sort = {}, extra = {}) {
     id: "d-sources", rows: sources, sort: sort["d-sources"], minWidth: 700, caption: "Sources the scan read",
     columns: [
       { key: "label", label: tl("source"), width: "28%", sort: (x) => x.label, tip: "What the scan read.", cell: (x) => html`<strong>${x.label}</strong>` },
-      { key: "count", label: tl("items"), width: "16%", sort: (x) => Number(x.count) || 0, tip: "How many items it found, and their share of everything found.", cell: (x) => html`<span class="size-val">${fmt(x.count, 0)}</span><span class="share" title="${total ? Math.round(100 * x.count / total) : 0}% of all items"><span ${sty(`width:${total ? Math.max(2, Math.round(100 * x.count / total)) : 0}%`)}></span></span>` },
+      { key: "count", label: tl("items"), width: "16%", sort: (x) => Number(x.count) || 0, tip: "How many items it found, and their share of everything found.", cell: (x) => html`<span class="size-val">${fmt(x.count, 0)}</span><span class="share" title=${tl("percentOfAll", { n: total ? Math.round(100 * x.count / total) : 0 })}><span ${sty(`width:${total ? Math.max(2, Math.round(100 * x.count / total)) : 0}%`)}></span></span>` },
       { key: "where", label: tl("whereItWasLookedFor"), width: "56%", sort: (x) => x.where, tip: "The registry keys, folders or commands it read.", cell: (x) => html`<span class="xs">${x.where}</span>` },
     ],
   }) : html`<p class="muted">${tl("thisProfileWasScannedBefore")}</p>`;
@@ -129,9 +129,9 @@ export function renderDetails(host, scan, sort = {}, extra = {}) {
   const DSTATE = { update: ["Update", "warn"], ok: ["Latest", "good"], redundant: ["Not needed?", "info"], unknown: ["Check", "muted"] };
   const howCell = (x) => {
     const p = x.plan;
-    const btns = p.steps.map((s) => s.kind === "best" ? html`<button type="button" class="btn btn--sm${p.status === "update" ? "" : " btn--ghost"}" data-driver-key="driver:best:${s.inf}" data-driver-name="${x.device}" title="${s.label}. Installs only a newer version.">${tl("update")}</button>`
+    const btns = p.steps.map((s) => s.kind === "best" ? html`<button type="button" class="btn btn--sm${p.status === "update" ? "" : " btn--ghost"}" data-driver-key="driver:best:${s.inf}" data-driver-name="${x.device}" title=${tl("onlyNewer", { label: s.label })}>${tl("update")}</button>`
       : s.kind === "windows-update" ? html`<button type="button" class="btn btn--sm" data-driver-key="driver:wu:${s.offerId}" data-driver-name="${x.device}" title="${tl("downloadsAndInstallsItFrom")}">${tl("install")}</button>`
-      : s.kind === "winget" ? html`<button type="button" class="btn btn--sm btn--ghost" data-driver-key="driver:winget:${s.wingetId}" data-driver-name="${s.label.replace(/^Install or update | with winget$/g, "")}" title="${s.label}, in a PowerShell window">${s.label.replace(/^Install or update (.*) with winget$/, "Get $1")}</button>`
+      : s.kind === "winget" ? html`<button type="button" class="btn btn--sm btn--ghost" data-driver-key="driver:winget:${s.wingetId}" data-driver-name="${s.label.replace(/^Install or update | with winget$/g, "")}" title=${tl("inPowerShell", { label: s.label })}>${s.label.replace(/^Install or update (.*) with winget$/, "Get $1")}</button>`
         : html`<a class="xs" href="${s.url}" target="_blank" rel="noopener" title="${s.url}">${s.label}</a>`);
     return html`<div class="how">${btns.flatMap((b, i) => (i ? [" ", b] : [b]))}</div>${p.howTo ? html`<p class="xs muted how__text">${p.howTo}</p>` : ""}`;
   };
@@ -141,7 +141,7 @@ export function renderDetails(host, scan, sort = {}, extra = {}) {
       { key: "device", label: tl("device"), width: "20%", sort: (x) => x.device, tip: "The device the driver is for, its kind and who made the driver.", cell: (x) => html`<strong>${x.device}</strong><div class="xs muted">${driverClass(x.class)} · ${x.provider || "?"}</div>` },
       { key: "status", label: tl("status"), width: "8%", sort: (x) => ({ update: 0, redundant: 1, unknown: 2, ok: 3 })[x.plan.status], tip: "Update: a newer one exists. Latest: up to date. Check: no newest version known, look on the page. Not needed?: very old, probably unused.", cell: (x) => badge(...DSTATE[x.plan.status]) },
       { key: "version", label: tl("installed"), width: "12%", sort: (x) => x.plan.installed || "", tip: "The installed version (the vendor's package version when it has one) and the driver's date.", cell: (x) => html`<span class="mono xs">${x.plan.installed || x.version || "—"}</span><div>${dateCell(x.date, String(x.class).toUpperCase() === "DISPLAY" ? 180 : 730)}</div>` },
-      { key: "latest", label: tl("latest2"), width: "12%", sort: (x) => x.plan.latest?.version || "", tip: "The newest release known, with its source and when it was checked (rules/drivers.json), or what Windows Update offers.", cell: (x) => (x.plan.latest ? html`<span class="mono xs">${x.plan.latest.version}</span><div class="xs"><a href="${x.plan.latest.src}" target="_blank" rel="noopener" title="Checked ${x.plan.latest.checked || ""}">${x.plan.latest.date}</a></div>` : html`<span class="muted">?</span>`) },
+      { key: "latest", label: tl("latest2"), width: "12%", sort: (x) => x.plan.latest?.version || "", tip: "The newest release known, with its source and when it was checked (rules/drivers.json), or what Windows Update offers.", cell: (x) => (x.plan.latest ? html`<span class="mono xs">${x.plan.latest.version}</span><div class="xs"><a href="${x.plan.latest.src}" target="_blank" rel="noopener" title=${tl("checkedOn", { date: x.plan.latest.checked || "" })}>${x.plan.latest.date}</a></div>` : html`<span class="muted">?</span>`) },
       { key: "why", label: tl("why"), width: "20%", sort: (x) => x.plan.why, tip: "How the status was decided.", cell: (x) => html`<span class="xs">${x.plan.why}</span>` },
       { key: "how", label: tl("howToUpdate"), width: "28%", tip: "Buttons run a script in a PowerShell window (Windows Update or the vendor's tool through winget); links open the right download page.", cell: howCell },
     ],
