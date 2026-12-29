@@ -40,23 +40,23 @@ Compare (the second profile is covered with a black box), Profiles and Clean up:
 
 **Filters**
 
-<img src="docs/screenshots/f1-filters.png" width="638" alt="Filters">
+<img src="docs/screenshots/f1-filters.png" width="725" alt="Filters">
 
 **Programs grouped by company and job**
 
-<img src="docs/screenshots/f2-programs.png" width="638" alt="Programs grouped by company and job">
+<img src="docs/screenshots/f2-programs.png" width="725" alt="Programs grouped by company and job">
 
 **Compare two PCs**
 
-<img src="docs/screenshots/f3-compare.png" width="638" alt="Compare two PCs">
+<img src="docs/screenshots/f3-compare.png" width="725" alt="Compare two PCs">
 
 **Profiles and history**
 
-<img src="docs/screenshots/f4-profiles.png" width="638" alt="Profiles and history">
+<img src="docs/screenshots/f4-profiles.png" width="725" alt="Profiles and history">
 
 **Clean up**
 
-<img src="docs/screenshots/f5-cleanup.png" width="638" alt="Clean up">
+<img src="docs/screenshots/f5-cleanup.png" width="725" alt="Clean up">
 
 ## How it is built
 

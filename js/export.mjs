@@ -1,5 +1,6 @@
 // Export the list in formats other systems can read: CSV (Excel and Sheets), JSON, Word (.doc) and a print page for PDF.
 // Pure functions: they take app records and return text, so they run in the browser and in tests.
+import { tx } from "./i18n.mjs";
 import { fmtBytes } from "./core/names.mjs";
 
 export const EXPORT_COLUMNS = [
@@ -13,6 +14,10 @@ export const EXPORT_COLUMNS = [
 ];
 
 const STATUS = { latest: "Latest", update: "Update available", store: "Store-managed", system: "Updated by Windows", unknown: "Unknown (?)", "unknown-installed": "Installed version unknown" };
+
+// The columns whose value is the app's own wording (not a program's name or data): they follow the language of the export.
+const WORDED = new Set(["status", "activity", "activityWhy", "action", "flag"]);
+const value = (r, k) => (WORDED.has(k) ? tx(r[k]) : r[k]);
 
 /** One plain row per app, every value a string. */
 export function exportRows(apps) {
@@ -54,8 +59,8 @@ export function toCsv(rows) {
     const s = String(v ?? "").replace(/^(?=[=+@\t\r-])/, "'");
     return /[",\r\n]/.test(s) || /^\s|\s$/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
-  const head = EXPORT_COLUMNS.map(([, label]) => cell(label)).join(",");
-  const body = rows.map((r) => EXPORT_COLUMNS.map(([k]) => cell(r[k])).join(",")).join("\r\n");
+  const head = EXPORT_COLUMNS.map(([, label]) => cell(tx(label))).join(",");
+  const body = rows.map((r) => EXPORT_COLUMNS.map(([k]) => cell(value(r, k))).join(",")).join("\r\n");
   return `﻿${head}\r\n${body}\r\n`;
 }
 
@@ -68,8 +73,8 @@ export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&a
 
 /** A printable HTML report. Word opens it as a .doc; the browser's print dialog saves it as PDF. */
 export function reportHtml(rows, meta = {}, { word = false } = {}) {
-  const head = EXPORT_COLUMNS.map(([, label]) => `<th>${esc(label)}</th>`).join("");
-  const body = rows.map((r) => `<tr>${EXPORT_COLUMNS.map(([k]) => `<td>${esc(r[k])}</td>`).join("")}</tr>`).join("");
+  const head = EXPORT_COLUMNS.map(([, label]) => `<th>${esc(tx(label))}</th>`).join("");
+  const body = rows.map((r) => `<tr>${EXPORT_COLUMNS.map(([k]) => `<td>${esc(value(r, k))}</td>`).join("")}</tr>`).join("");
   const info = Object.entries(meta).filter(([, v]) => v !== "" && v != null).map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join("");
   const ns = word ? ' xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"' : "";
   return `<!doctype html><html lang="en"${ns}><head><meta charset="utf-8"><title>App inventory</title>

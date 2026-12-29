@@ -1,6 +1,7 @@
 // App Inventory: the browser side, wired together. Data and logic live in js/core, drawing in js/ui and the shared
 // layer. State and tree: app-state.mjs; drawing: app-render.mjs; actions and jobs: app-actions.mjs; events: app-events.mjs.
 import { startLoad } from "/shared/js/loader.mjs";
+import "./i18n.mjs";
 import { api } from "./ui/api.mjs";
 import { bindEvents } from "./app-events.mjs";
 import { loadProfiles, loadReference, openProfile, state } from "./app-state.mjs";
